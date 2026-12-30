@@ -1015,7 +1015,7 @@ body {
         <img
             class="timer-logo"
             id="selected-logo"
-            src=""
+            src="images/"
             alt=""
         >
 
@@ -1979,7 +1979,7 @@ window.ND=(function(){
   sec.innerHTML="<main class=\"cab\">\n  <img class=\"logo\" alt=\"Triple Diamond\" src=\"images/image_2.png\">\n  <div class=\"reels\" id=\"reels\" aria-live=\"polite\">\n    <div class=\"reel\"><span><\/span><\/div>\n    <div class=\"reel\"><span><\/span><\/div>\n    <div class=\"reel\"><span><\/span><\/div>\n  <\/div>\n  <div class=\"msg\" id=\"msg\">Set your bet and spin.<\/div>\n\n  <div class=\"row\">\n    <div class=\"box\"><small>Balance<\/small><b id=\"bal\">0.00<\/b><\/div>\n    <div class=\"box betbox\"><small>Bet (0.1 \u2013 100)<\/small>\n      <input id=\"bet\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.1\" value=\"1.00\" inputmode=\"decimal\" aria-label=\"Bet in points\">\n    <\/div>\n    <div class=\"box\"><small>Last win<\/small><b id=\"win\">0.00<\/b><\/div>\n  <\/div>\n  <div class=\"quick\">\n    <button data-q=\"min\">Min<\/button><button data-q=\"half\">\u00bd<\/button>\n    <button data-q=\"dbl\">2\u00d7<\/button><button data-q=\"max\">Max<\/button>\n  <\/div>\n  <div class=\"auto\" id=\"auto\">\n    <span>Auto<\/span>\n    <button data-n=\"5\">5<\/button><button data-n=\"10\">10<\/button><button data-n=\"25\">25<\/button><button data-n=\"50\">50<\/button>\n  <\/div>\n  <button id=\"spin\">SPIN<\/button>\n  <button id=\"reset\">Start over with 100 points<\/button>\n\n  <div id=\"pop\" role=\"status\"><div class=\"pop-in\"><div class=\"pop-t\" id=\"popT\"><\/div><div class=\"pop-a\" id=\"popA\"><\/div><div class=\"pop-s\" id=\"popS\"><\/div><\/div><\/div>\n<\/main>\n\n<aside class=\"pay\"><ul id=\"table\"><\/ul><\/aside>"; document.querySelector("main.content").appendChild(sec);
 
 var IMG = {bar:"images/image_3.webp", seven:"images/image_4.webp", diamond:"images/image_5.webp", bonus:"images/image_6.webp"};
-function im(k,alt,cls){ return '<img class="sym'+(cls?' '+cls:'')+'" alt="'+alt+'" src="'+IMG[k]+'">'; }
+function im(k,alt,cls){ return '<img class="sym'+(cls?' '+cls:'')+'" alt="'+alt+'" src="images/'+IMG[k]+'">'; }
 function stack(n){ var s='<div class="stack">'; for (var i=0;i<n;i++) s+=im("bar","BAR"); return s+'</div>'; }
 
 // w = how often a symbol appears (out of 1000 per reel); mult = payout for 3 in a row (× bet)
@@ -2191,7 +2191,7 @@ setBet(100); render();
 // w = weight out of 10000 per cell. pay = 3-in-a-line multiplier of the bet PER LINE.
 // free = FREE SPIN token: gives the whole bet back (once per spin). bonus = adds N × your total bet. mult = multiplies all line wins that spin.
 var IM3 = {"bar": "images/image_8.webp", "seven": "images/image_9.webp", "star": "images/image_10.webp", "free": "images/image_11.webp", "coin": "images/image_12.webp", "b1": "images/image_13.webp", "b2": "images/image_14.webp", "b5": "images/image_15.webp", "b10": "images/image_16.webp", "m15": "images/image_17.webp", "m2": "images/image_18.webp"};
-function im3(k,alt,cls){ return '<img class="sym'+(cls?' '+cls:'')+'" alt="'+alt+'" src="'+IM3[k]+'">'; }
+function im3(k,alt,cls){ return '<img class="sym'+(cls?' '+cls:'')+'" alt="'+alt+'" src="images/'+IM3[k]+'">'; }
 // w = relative weight per cell. pay = 3-in-a-line multiplier of the bet PER LINE.
 // free = FREE SPIN token: whole bet back (once per spin). bonus = adds that many POINTS (flat). mult = multiplies all line wins that spin.
 var S = {
@@ -2428,7 +2428,7 @@ backButton.addEventListener("click", function(e){
 
 (function(){var x=document.createElement("style");x.textContent="#slot5-screen .cell.vanish>span{transform:scale(.1) rotate(25deg);opacity:0;transition:transform .35s ease-in,opacity .35s ease-in}";document.head.appendChild(x);})();
 var IM5 = {"bar": "images/image_19.webp", "seven": "images/image_20.webp", "free": "images/image_21.webp", "plus1": "images/image_22.webp", "diamond": "images/image_23.webp", "wild": "images/image_24.webp", "scatter": "images/image_25.webp"};
-function im(k,alt,cls){ return '<img class="sym'+(cls?' '+cls:'')+'" alt="'+alt+'" src="'+IM5[k]+'">'; }
+function im(k,alt,cls){ return '<img class="sym'+(cls?' '+cls:'')+'" alt="'+alt+'" src="images/'+IM5[k]+'">'; }
 function stackV(n){ var s='<div class="stackv">'; for (var i=0;i<n;i++) s+=im("bar","BAR"); return s+'</div>'; }
 function rowSev(n){ var s='<div class="rowsev">'; for (var i=0;i<n;i++) s+=im("seven","7"); return s+'</div>'; }
 
@@ -2744,7 +2744,7 @@ backButton.addEventListener("click", function(e){
   function cardHTML(c, hidden, fresh){
     if (hidden) return '<div class="card back'+(fresh?' deal':'')+'"></div>';
     var im = window.__CARDS && window.__cardKey && window.__CARDS[window.__cardKey(c.r, c.s)];
-    if (im) return '<div class="card img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="'+im+'"></div>';
+    if (im) return '<div class="card img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="images/'+im+'"></div>';
     return '<div class="card'+(c.red?' red':'')+(fresh?' deal':'')+'"><b>'+c.r+'</b><i>'+c.s+'</i><em>'+c.s+'</em></div>';
   }
   var shown = {p:0, d:0};
@@ -2968,17 +2968,17 @@ backButton.addEventListener("click", function(e){
   var menu=document.getElementById("selection-screen");
   var card=document.createElement("button");
   card.className="game-card"; card.id="rl-card"; card.type="button"; card.setAttribute("aria-label","Play Fortune Roulette");
-  card.innerHTML='<img src="'+LOGO+'" alt="Fortune Roulette">';
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Fortune Roulette">';
   menu.appendChild(card);
 
   // ---------- screen ----------
   var sec=document.createElement("section"); sec.id="rl-screen"; sec.setAttribute("aria-label","Fortune Roulette");
   sec.innerHTML =
     '<div class="rl-v" id="rl-hub"><div class="rl-hubttl">ROULETTE</div><div class="rl-tabs">'+
-      Object.keys(RLNAME).map(function(k){ return '<button class="rl-tab" data-g="'+k+'"><img src="'+RLIMG[k]+'" alt=""><span>'+RLNAME[k]+'</span></button>'; }).join("")+
+      Object.keys(RLNAME).map(function(k){ return '<button class="rl-tab" data-g="'+k+'"><img src="images/'+RLIMG[k]+'" alt=""><span>'+RLNAME[k]+'</span></button>'; }).join("")+
     '</div></div>'+
         '<div class="rl-v" id="rl-game">'+
-    '<div class="rl-top"><img class="rl-logo" id="rl-logo" src="'+RLIMG.dz+'" alt="Double Zero Roulette">'+
+    '<div class="rl-top"><img class="rl-logo" id="rl-logo" src="images/'+RLIMG.dz+'" alt="Double Zero Roulette">'+
       '<div class="rl-boxes"><div class="box"><small>Balance</small><b id="rl-bal">0.00</b></div><div class="box"><small>On the table</small><b id="rl-tot">0.00</b></div></div></div>'+
     '<div class="rl-mid"><div class="rl-wheels" id="rl-wheels"></div>'+
       '<div class="rl-side"><div class="rl-msg" id="rl-msg">Place your bets</div><div class="lbl">LAST NUMBERS</div><div class="rl-hist" id="rl-hist"></div></div></div>'+
@@ -3404,7 +3404,7 @@ backButton.addEventListener("click", function(e){
   var menu=document.getElementById("selection-screen");
   var card=document.createElement("button");
   card.className="game-card"; card.id="pk-card"; card.type="button"; card.setAttribute("aria-label","Play Poker");
-  card.innerHTML='<img src="'+IMG.pk+'" alt="Poker">'; menu.appendChild(card);
+  card.innerHTML='<img src="images/'+IMG.pk+'" alt="Poker">'; menu.appendChild(card);
 
   var sec=document.createElement("section"); sec.id="pk-screen"; sec.setAttribute("aria-label","Poker"); sec.dataset.view="hub";
   sec.innerHTML=
@@ -4286,7 +4286,7 @@ window.__cardKey = function(r,s){
   var st=document.createElement("style"); st.textContent="\n#cr-card{position:relative;padding:0;background:#8a0d14}\n#cr-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}\n#cr-screen{display:none;width:min(780px,calc(100vw - 2*clamp(65px,9vw,125px) - 30px));max-height:calc(100vh - 30px);overflow-y:auto;padding:16px;flex-direction:column;align-items:center;gap:11px;color:#fff;font:400 16px/1.4 \"DM Sans\",Arial,sans-serif;pointer-events:auto;background:linear-gradient(#6d070c,#8f0d15 55%,#a6121b);border:3px solid #f7dc7a;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.45)}\n#cr-screen *{box-sizing:border-box}\n#cr-screen .cr-top{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;width:100%}\n#cr-screen .cr-logo{width:min(250px,48%);height:auto;border-radius:12px;display:block}\n#cr-screen .cr-stats{display:flex;gap:10px;align-items:stretch;flex:1;min-width:240px}\n#cr-screen .box{flex:1;background:rgba(0,0,0,.34);border:2px solid #f7dc7a;border-radius:12px;padding:6px 12px}\n#cr-screen .box small{display:block;color:#f7dc7a;font:400 12px/1.2 \"Lilita One\",sans-serif;letter-spacing:.06em}\n#cr-screen .box b{font:400 24px/1.2 \"Lilita One\",sans-serif;color:#fff}\n#cr-screen .puck{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 \"Lilita One\",sans-serif;background:#111;color:#fff;border:4px solid #fff;align-self:center;flex:none}\n#cr-screen .puck.on{background:#fff;color:#111;border-color:#111}\n#cr-screen .cr-dice{display:flex;align-items:center;gap:16px}\n#cr-screen .die{width:62px;height:62px;border-radius:12px;background:linear-gradient(145deg,#f23a44,#b5101a);border:3px solid #fff;box-shadow:0 4px 0 #0008;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px}\n#cr-screen .die i{width:11px;height:11px;border-radius:50%;background:#fff;margin:auto;opacity:0}\n#cr-screen .die i.on{opacity:1}\n#cr-screen .die.shake{animation:cr-shake .16s linear infinite}\n@keyframes cr-shake{0%{transform:rotate(-8deg) translateY(-3px)}50%{transform:rotate(8deg) translateY(3px)}100%{transform:rotate(-8deg) translateY(-3px)}}\n#cr-screen .cr-sum{min-width:44px;text-align:center;font:400 40px/1 \"Lilita One\",sans-serif;color:#f7dc7a;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000}\n#cr-screen .cr-msg{min-height:44px;text-align:center;font:400 clamp(15px,3.4vw,19px)/1.3 \"Lilita One\",sans-serif;color:#f7dc7a;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 0 #000}\n#cr-screen .cr-hist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:26px}\n#cr-screen .cr-hist span{min-width:28px;text-align:center;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid #f7dc7a;font:400 14px/1.4 \"Lilita One\",sans-serif}\n#cr-screen .cr-hist span.seven{background:#fff;color:#111}\n#cr-screen .cr-areas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}\n#cr-screen .area{position:relative;text-align:left;padding:10px 12px;background:rgba(0,0,0,.28);border:2px solid #f7dc7a;color:#fff;border-radius:12px;min-height:62px;display:flex;flex-direction:column;gap:3px;cursor:pointer;font:inherit}\n#cr-screen .area.full{grid-column:1/-1}\n#cr-screen .area:hover:not(:disabled){background:rgba(0,0,0,.45)}\n#cr-screen .area:disabled{opacity:.4;cursor:not-allowed}\n#cr-screen .area .nm{font:400 20px/1 \"Lilita One\",sans-serif;color:#f7dc7a;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000}\n#cr-screen .area .sub{font-size:12px;color:#ffffffb8}\n#cr-screen .area .amt{position:absolute;right:10px;top:9px;font:400 16px/1 \"Lilita One\",sans-serif;color:#111;background:#f7dc7a;border-radius:999px;padding:3px 9px}\n#cr-screen .area .amt:empty{display:none}\n#cr-screen button:focus-visible{outline:3px solid #fff;outline-offset:2px}\n#cr-screen .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}\n#cr-screen .chip{width:58px;height:58px;border-radius:50%;border:4px dashed #ffffffc0;font:400 14px/1 \"Lilita One\",sans-serif;color:#fff;box-shadow:0 4px 0 #0006,inset 0 0 0 3px rgba(0,0,0,.18);cursor:pointer}\n#cr-screen .chip.sel{outline:4px solid #f7dc7a;outline-offset:3px}\n#cr-screen .chip[data-v=\"10\"]{background:#6b7280}#cr-screen .chip[data-v=\"100\"]{background:#2f7fd1}#cr-screen .chip[data-v=\"500\"]{background:#c62828}\n#cr-screen .chip[data-v=\"1000\"]{background:#2a8f5a}#cr-screen .chip[data-v=\"2500\"]{background:#7b3fb0}#cr-screen .chip[data-v=\"10000\"]{background:#111}\n#cr-screen .acts{display:flex;gap:8px;width:100%}\n#cr-screen .acts button{flex:1;padding:10px 0;background:rgba(0,0,0,.3);color:#f7dc7a;border:2px solid #f7dc7a;border-radius:10px;font:400 16px/1 \"Lilita One\",sans-serif;cursor:pointer}\n#cr-screen .acts button:disabled{opacity:.4;cursor:not-allowed}\n#cr-screen .bigbtn{width:100%;padding:14px;border:0;border-radius:12px;cursor:pointer;font:400 28px/1 \"Lilita One\",sans-serif;background:linear-gradient(#fff3a6,#f7dc7a 50%,#d9a02f);color:#5a0a0f;box-shadow:0 6px 0 #7a5a10;letter-spacing:.04em}\n#cr-screen .bigbtn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #7a5a10}\n#cr-screen .bigbtn:disabled{opacity:.5;cursor:not-allowed}\n#cr-screen .restart{display:none;padding:10px 18px;border:0;border-radius:10px;background:#fff;color:#5a0a0f;font:400 16px/1 \"Lilita One\",sans-serif;cursor:pointer}\n#cr-screen .rules{margin:0;font-size:12px;color:#ffffffb0;text-align:center}\n@media (max-width:700px){#cr-screen{width:calc(100vw - 130px);padding:10px}}\n@media (prefers-reduced-motion:reduce){#cr-screen .die.shake{animation:none}}\n"; document.head.appendChild(st);
   var menu=document.getElementById("selection-screen");
   var card=document.createElement("button"); card.className="game-card"; card.id="cr-card"; card.type="button"; card.setAttribute("aria-label","Play Craps");
-  card.innerHTML='<img src="'+LOGO+'" alt="Craps">'; menu.appendChild(card);
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Craps">'; menu.appendChild(card);
   var sec=document.createElement("section"); sec.id="cr-screen"; sec.setAttribute("aria-label","Craps");
   sec.innerHTML="<div class=\"cr-top\"><img class=\"cr-logo\" src=\"@@LOGO@@\" alt=\"Craps\">\n  <div class=\"cr-stats\"><div class=\"box\"><small>BALANCE<\/small><b id=\"cr-bal\">0.00<\/b><\/div><div class=\"box\"><small>ON THE TABLE<\/small><b id=\"cr-tbl\">0.00<\/b><\/div><div class=\"puck\" id=\"cr-puck\">OFF<\/div><\/div><\/div>\n<div class=\"cr-dice\"><div class=\"die\" id=\"cr-d1\"><\/div><div class=\"die\" id=\"cr-d2\"><\/div><div class=\"cr-sum\" id=\"cr-sum\"><\/div><\/div>\n<div class=\"cr-msg\" id=\"cr-msg\">Place your bets and roll.<\/div>\n<div class=\"cr-hist\" id=\"cr-hist\"><\/div>\n<div class=\"cr-areas\">\n  <button class=\"area\" data-a=\"pass\"><span class=\"nm\">PASS LINE<\/span><span class=\"sub\">7 or 11 wins \u00b7 2, 3, 12 loses \u00b7 pays 1:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"dp\"><span class=\"nm\">DON'T PASS<\/span><span class=\"sub\">2 or 3 wins \u00b7 12 pushes \u00b7 pays 1:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area full\" data-a=\"field\"><span class=\"nm\">FIELD<\/span><span class=\"sub\">One roll: 3, 4, 9, 10, 11 pay 1:1 \u00b7 2 pays 2:1 \u00b7 12 pays 3:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"any7\"><span class=\"nm\">ANY SEVEN<\/span><span class=\"sub\">One roll \u00b7 pays 4:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"anyc\"><span class=\"nm\">ANY CRAPS<\/span><span class=\"sub\">One roll: 2, 3 or 12 \u00b7 pays 7:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"podds\"><span class=\"nm\">PASS ODDS<\/span><span class=\"sub\">After the point \u00b7 up to 3\u00d7 \u00b7 true odds<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"lodds\"><span class=\"nm\">LAY ODDS<\/span><span class=\"sub\">Behind Don't Pass \u00b7 up to 3\u00d7 \u00b7 true odds<\/span><span class=\"amt\"><\/span><\/button>\n<\/div>\n<div class=\"chips\">\n  <button class=\"chip\" data-v=\"10\">0.10<\/button><button class=\"chip\" data-v=\"100\">1<\/button><button class=\"chip\" data-v=\"500\">5<\/button>\n  <button class=\"chip\" data-v=\"1000\">10<\/button><button class=\"chip\" data-v=\"2500\">25<\/button><button class=\"chip\" data-v=\"10000\">100<\/button>\n<\/div>\n<div class=\"acts\"><button id=\"cr-undo\">Undo<\/button><button id=\"cr-clear\">Clear<\/button><button id=\"cr-rebet\">Rebet<\/button><\/div>\n<button class=\"bigbtn\" id=\"cr-roll\">ROLL<\/button>\n<button class=\"restart\" id=\"cr-reset\">Start over with 100 points<\/button>\n<p class=\"rules\">Tap a bet to place the selected chip (max 100 per bet). Line bets stay up until the point is made or a 7 is rolled.<\/p>".replace("@@LOGO@@",LOGO);
   document.querySelector("main.content").appendChild(sec);
@@ -4444,7 +4444,7 @@ window.__cardKey = function(r,s){
   var st=document.createElement("style"); st.textContent="\n#bc-card{position:relative;padding:0;background:#2a0d35}\n#bc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}\n#bc-screen{display:none;width:min(780px,calc(100vw - 2*clamp(65px,9vw,125px) - 30px));max-height:calc(100vh - 30px);overflow-y:auto;padding:16px;flex-direction:column;align-items:center;gap:11px;color:#fff;font:400 15px/1.4 Montserrat,\"DM Sans\",Arial,sans-serif;pointer-events:auto;background:radial-gradient(circle at 50% 14%,#46194f,#2a0d35 55%,#1b0725);border:3px solid #d9b25b;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.5)}\n#bc-screen *{box-sizing:border-box}\n#bc-screen .bc-top{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;width:100%}\n#bc-screen .bc-logo{width:min(190px,40%);height:auto;display:block}\n#bc-screen .bc-stats{display:flex;gap:10px;flex:1;min-width:240px}\n#bc-screen .box{flex:1;background:rgba(0,0,0,.35);border:1px solid #d9b25b;border-radius:12px;padding:7px 12px}\n#bc-screen .box small{display:block;color:#e8c36a;font:500 11px/1.2 Montserrat,sans-serif;letter-spacing:.14em}\n#bc-screen .box b{font:800 22px/1.2 Cinzel,serif;color:#fff}\n#bc-screen .bc-table{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}\n#bc-screen .bc-side{background:rgba(0,0,0,.25);border:1px solid #d9b25b66;border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px}\n#bc-screen .bc-lbl{display:flex;gap:8px;align-items:center;font:800 16px/1 Cinzel,serif;color:#e8c36a;letter-spacing:.14em}\n#bc-screen .tot{background:rgba(0,0,0,.45);border:1px solid #d9b25b;border-radius:999px;padding:3px 10px;color:#fff;min-width:32px;text-align:center;font-size:15px}\n#bc-screen .tot:empty{display:none}\n#bc-screen .bc-hand{display:flex;justify-content:center;min-height:98px;padding-left:20px}\n#bc-screen .bcard{width:clamp(50px,9.5vw,66px);aspect-ratio:169/245;margin-left:-20px;border-radius:7px;background:#fff;position:relative;box-shadow:0 3px 8px #0008;flex:none;color:#111;font-family:Cinzel,serif}\n#bc-screen .bcard.red{color:#c4161c}\n#bc-screen .bcard b{position:absolute;left:5px;top:3px;font-size:16px}\n#bc-screen .bcard em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px}\n#bc-screen .bcard.img{background:none;box-shadow:none;border-radius:0}\n#bc-screen .bcard.img img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 6px #000a)}\n#bc-screen .bcard.deal{animation:bc-deal .32s ease-out both}\n@keyframes bc-deal{from{transform:translateY(-34px) scale(.8);opacity:0}to{transform:none;opacity:1}}\n#bc-screen .bc-msg{min-height:42px;text-align:center;font:600 clamp(13px,3vw,17px)/1.35 Cinzel,serif;color:#f4dd9b}\n#bc-screen .bc-msg.win{color:#ffe9a3}#bc-screen .bc-msg.lose{color:#ffb4b4}\n#bc-screen .bc-areas{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}\n#bc-screen .area{position:relative;text-align:center;padding:10px 8px;background:rgba(0,0,0,.3);border:2px solid #d9b25b;color:#fff;border-radius:12px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font:inherit}\n#bc-screen .area[data-a=\"player\"]{grid-column:span 2;border-color:#6f9dff}#bc-screen .area[data-a=\"tie\"]{grid-column:span 2;border-color:#52d69a}#bc-screen .area[data-a=\"banker\"]{grid-column:span 2;border-color:#ff7a7a}\n#bc-screen .area[data-a=\"ppair\"],#bc-screen .area[data-a=\"bpair\"]{grid-column:span 3;min-height:54px}\n#bc-screen .area:hover:not(:disabled){background:rgba(255,255,255,.08)}\n#bc-screen .area:disabled{opacity:.45;cursor:not-allowed}\n#bc-screen .area .nm{font:800 17px/1 Cinzel,serif;color:#f4dd9b;letter-spacing:.06em}\n#bc-screen .area .sub{font:500 11px/1.2 Montserrat,sans-serif;color:#ffffffb8}\n#bc-screen .area .amt{position:absolute;right:8px;top:7px;font:800 13px/1 Cinzel,serif;color:#2a0d35;background:#e8c36a;border-radius:999px;padding:3px 8px}\n#bc-screen .area .amt:empty{display:none}\n#bc-screen button:focus-visible{outline:3px solid #fff;outline-offset:2px}\n#bc-screen .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}\n#bc-screen .chip{width:56px;height:56px;border-radius:50%;border:4px dashed #ffffffc0;font:800 13px/1 Cinzel,serif;color:#fff;box-shadow:0 4px 0 #0006,inset 0 0 0 3px rgba(0,0,0,.18);cursor:pointer}\n#bc-screen .chip.sel{outline:4px solid #e8c36a;outline-offset:3px}\n#bc-screen .chip[data-v=\"10\"]{background:#6b7280}#bc-screen .chip[data-v=\"100\"]{background:#2f7fd1}#bc-screen .chip[data-v=\"500\"]{background:#c62828}\n#bc-screen .chip[data-v=\"1000\"]{background:#2a8f5a}#bc-screen .chip[data-v=\"2500\"]{background:#7b3fb0}#bc-screen .chip[data-v=\"10000\"]{background:#111}\n#bc-screen .acts{display:flex;gap:8px;width:100%}\n#bc-screen .acts button{flex:1;padding:10px 0;background:rgba(0,0,0,.3);color:#e8c36a;border:2px solid #d9b25b;border-radius:10px;font:800 14px/1 Cinzel,serif;letter-spacing:.06em;cursor:pointer}\n#bc-screen .acts button:disabled{opacity:.4;cursor:not-allowed}\n#bc-screen .bigbtn{width:100%;padding:14px;border:0;border-radius:12px;cursor:pointer;font:800 24px/1 Cinzel,serif;letter-spacing:.14em;background:linear-gradient(#f7e5a6,#e0b857 50%,#b98a2e);color:#2a0d35;box-shadow:0 6px 0 #6e5217}\n#bc-screen .bigbtn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #6e5217}\n#bc-screen .bigbtn:disabled{opacity:.5;cursor:not-allowed}\n#bc-screen .restart{display:none;padding:10px 18px;border:0;border-radius:10px;background:#fff;color:#2a0d35;font:800 14px/1 Cinzel,serif;cursor:pointer}\n#bc-screen .bc-road{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:26px}\n#bc-screen .bc-road span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Cinzel,serif;color:#fff}\n#bc-screen .bc-road .bP{background:#2f6fe0}#bc-screen .bc-road .bB{background:#d63a3a}#bc-screen .bc-road .bT{background:#2aa66a}\n#bc-screen .rules{margin:0;font-size:12px;color:#ffffffa8;text-align:center}\n@media (max-width:700px){#bc-screen{width:calc(100vw - 130px);padding:10px}}\n@media (prefers-reduced-motion:reduce){#bc-screen .bcard.deal{animation:none}}\n"; document.head.appendChild(st);
   var menu=document.getElementById("selection-screen");
   var card=document.createElement("button"); card.className="game-card"; card.id="bc-card"; card.type="button"; card.setAttribute("aria-label","Play Baccarat");
-  card.innerHTML='<img src="'+LOGO+'" alt="Baccarat">'; menu.appendChild(card);
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Baccarat">'; menu.appendChild(card);
   var sec=document.createElement("section"); sec.id="bc-screen"; sec.setAttribute("aria-label","Baccarat");
   sec.innerHTML="<div class=\"bc-top\"><img class=\"bc-logo\" src=\"@@LOGO@@\" alt=\"Baccarat\">\n  <div class=\"bc-stats\"><div class=\"box\"><small>BALANCE<\/small><b id=\"bc-bal\">0.00<\/b><\/div><div class=\"box\"><small>ON THE TABLE<\/small><b id=\"bc-tbl\">0.00<\/b><\/div><\/div><\/div>\n<div class=\"bc-table\">\n  <div class=\"bc-side\"><div class=\"bc-lbl\">PLAYER <span class=\"tot\" id=\"bc-ptot\"><\/span><\/div><div class=\"bc-hand\" id=\"bc-p\"><\/div><\/div>\n  <div class=\"bc-side\"><div class=\"bc-lbl\">BANKER <span class=\"tot\" id=\"bc-btot\"><\/span><\/div><div class=\"bc-hand\" id=\"bc-b\"><\/div><\/div>\n<\/div>\n<div class=\"bc-msg\" id=\"bc-msg\">Place your bets and deal.<\/div>\n<div class=\"bc-areas\">\n  <button class=\"area\" data-a=\"player\"><span class=\"nm\">PLAYER<\/span><span class=\"sub\">pays 1:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"tie\"><span class=\"nm\">TIE<\/span><span class=\"sub\">pays 8:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"banker\"><span class=\"nm\">BANKER<\/span><span class=\"sub\">pays 0.95:1 (5% commission)<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"ppair\"><span class=\"nm\">PLAYER PAIR<\/span><span class=\"sub\">pays 11:1<\/span><span class=\"amt\"><\/span><\/button>\n  <button class=\"area\" data-a=\"bpair\"><span class=\"nm\">BANKER PAIR<\/span><span class=\"sub\">pays 11:1<\/span><span class=\"amt\"><\/span><\/button>\n<\/div>\n<div class=\"chips\">\n  <button class=\"chip\" data-v=\"10\">0.10<\/button><button class=\"chip\" data-v=\"100\">1<\/button><button class=\"chip\" data-v=\"500\">5<\/button>\n  <button class=\"chip\" data-v=\"1000\">10<\/button><button class=\"chip\" data-v=\"2500\">25<\/button><button class=\"chip\" data-v=\"10000\">100<\/button>\n<\/div>\n<div class=\"acts\"><button id=\"bc-undo\">UNDO<\/button><button id=\"bc-clear\">CLEAR<\/button><button id=\"bc-rebet\">REBET<\/button><\/div>\n<button class=\"bigbtn\" id=\"bc-deal\">DEAL<\/button>\n<button class=\"restart\" id=\"bc-reset\">Start over with 100 points<\/button>\n<div class=\"bc-road\" id=\"bc-road\"><\/div>\n<p class=\"rules\">Closest to 9 wins \u00b7 tens and face cards count 0 \u00b7 a tie returns Player and Banker bets \u00b7 max 100 per bet<\/p>".replace("@@LOGO@@",LOGO);
   document.querySelector("main.content").appendChild(sec);
@@ -4472,7 +4472,7 @@ window.__cardKey = function(r,s){
   function total(h){ var t=0; h.forEach(function(c){ t+=val(c); }); return t%10; }
   function cardHTML(c,fresh){
     var im = window.__CARDS && window.__cardKey && window.__CARDS[window.__cardKey(c.r,c.s)];
-    if(im) return '<div class="bcard img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="'+im+'"></div>';
+    if(im) return '<div class="bcard img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="images/'+im+'"></div>';
     return '<div class="bcard'+(c.red?' red':'')+(fresh?' deal':'')+'"><b>'+c.r+'</b><em>'+c.s+'</em></div>';
   }
   var shown={p:0,b:0};
@@ -4682,13 +4682,13 @@ window.__cardKey = function(r,s){
   var menu=document.getElementById("selection-screen"), main=document.querySelector("main.content");
   var card=document.createElement("button");
   card.className="game-card"; card.id="bn-card"; card.type="button"; card.setAttribute("aria-label","Play Bingo");
-  card.innerHTML='<img src="'+IMG+'" alt="Bingo">';
+  card.innerHTML='<img src="images/'+IMG+'" alt="Bingo">';
   menu.insertBefore(card, menu.firstChild);
 
   // ---------- screen ----------
   var sec=document.createElement("section"); sec.id="bn-screen"; sec.setAttribute("aria-label","Bingo");
   sec.innerHTML =
-    '<div class="bn-top"><img class="bn-logo" src="'+IMG+'" alt="Bingo!">' +
+    '<div class="bn-top"><img class="bn-logo" src="images/'+IMG+'" alt="Bingo!">' +
       '<div class="bn-stats"><div class="box"><small>BALANCE</small><b id="bn-bal">0.00</b></div>' +
       '<div class="box"><small>POT</small><b id="bn-pot">0.00</b></div>' +
       '<div class="box"><small>LAST WIN</small><b id="bn-win">0.00</b></div></div></div>' +
@@ -4959,14 +4959,14 @@ window.__cardKey = function(r,s){
   var menu=document.getElementById("selection-screen"), main=document.querySelector("main.content");
   var card=document.createElement("button");
   card.className="game-card"; card.id="pl-card"; card.type="button"; card.setAttribute("aria-label","Play Plinko");
-  card.innerHTML='<img src="'+IMG+'" alt="Plinko">';
+  card.innerHTML='<img src="images/'+IMG+'" alt="Plinko">';
   var bn=document.getElementById("bn-card");
   menu.insertBefore(card, bn ? bn.nextSibling : menu.firstChild);
 
   // ---------- screen ----------
   var sec=document.createElement("section"); sec.id="pl-screen"; sec.setAttribute("aria-label","Plinko");
   sec.innerHTML =
-    '<div class="side"><img class="logo" src="'+IMG+'" alt="Plinko">' +
+    '<div class="side"><img class="logo" src="images/'+IMG+'" alt="Plinko">' +
       '<div class="two"><div class="box"><small>BALANCE</small><b id="pl-bal">0.00</b></div><div class="box"><small>LAST WIN</small><b id="pl-win">0.00</b></div></div>' +
       '<div class="box"><small>BET PER BALL (0.1 – 100)</small><input id="pl-bet" type="number" min="0.1" max="100" step="0.1" value="1.00" inputmode="decimal" aria-label="Bet per ball in points"></div>' +
       '<div class="q"><button data-q="min">Min</button><button data-q="half">½</button><button data-q="dbl">2×</button><button data-q="max">Max</button></div>' +
@@ -5224,7 +5224,7 @@ window.__cardKey = function(r,s){
   var menu=document.getElementById("selection-screen"), main=document.querySelector("main.content");
   var card=document.createElement("button");
   card.className="game-card"; card.id="sc-card"; card.type="button"; card.setAttribute("aria-label","Play Scratchers");
-  card.innerHTML='<img src="'+LOGO+'" alt="Scratchers">';
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Scratchers">';
   menu.insertBefore(card, menu.firstChild);
 
   // ---------- prize structure (multiple of ticket price : chance per ticket) ----------
@@ -5235,7 +5235,7 @@ window.__cardKey = function(r,s){
 
   var sec=document.createElement("section"); sec.id="sc-screen"; sec.setAttribute("aria-label","Scratchers");
   sec.innerHTML =
-    '<div class="side"><img class="logo" src="'+LOGO+'" alt="Scratchers" style="background:linear-gradient(135deg,#7b1fa2,#d81b60);border-radius:14px;padding:6px">' +
+    '<div class="side"><img class="logo" src="images/'+LOGO+'" alt="Scratchers" style="background:linear-gradient(135deg,#7b1fa2,#d81b60);border-radius:14px;padding:6px">' +
       '<div class="two"><div class="box"><small>BALANCE</small><b id="sc-bal">0.00</b></div><div class="box"><small>LAST WIN</small><b id="sc-win">0.00</b></div></div>' +
       '<h4>TICKET PRICE</h4><div class="prices" id="sc-prices"></div>' +
       '<button class="buy" id="sc-buy">BUY TICKET</button>' +
@@ -5474,7 +5474,7 @@ window.__cardKey = function(r,s){
   var menu=document.getElementById("selection-screen"), main=document.querySelector("main.content");
   var card=document.createElement("button");
   card.className="game-card"; card.id="ld-card"; card.type="button"; card.setAttribute("aria-label","Play Lightning Dice");
-  card.innerHTML='<img src="'+LOGO+'" alt="Lightning Dice">';
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Lightning Dice">';
   var prev=document.getElementById("sc-card");
   menu.insertBefore(card, prev ? prev.nextSibling : menu.firstChild);
 
@@ -5489,7 +5489,7 @@ window.__cardKey = function(r,s){
 
   var sec=document.createElement("section"); sec.id="ld-screen"; sec.setAttribute("aria-label","Lightning Dice");
   sec.innerHTML =
-    '<div class="top"><img class="logo" src="'+LOGO+'" alt="Lightning Dice"><div class="stats">' +
+    '<div class="top"><img class="logo" src="images/'+LOGO+'" alt="Lightning Dice"><div class="stats">' +
       '<div class="box"><small>BALANCE</small><b id="ld-bal">0.00</b></div><div class="box"><small>TOTAL BET</small><b id="ld-tb">0.00</b></div><div class="box"><small>LAST WIN</small><b id="ld-win">0.00</b></div></div></div>' +
     '<div class="arena"><div class="dice" id="ld-dice"></div><div class="total" id="ld-total"><small>TOTAL</small><span id="ld-tv">–</span></div></div>' +
     '<div class="msg" id="ld-msg">Place your chips on the totals you like, then roll.</div>' +
@@ -5706,7 +5706,7 @@ window.__cardKey = function(r,s){
   var menu=document.getElementById("selection-screen"), main=document.querySelector("main.content");
   var card=document.createElement("button");
   card.className="game-card"; card.id="ca-card"; card.type="button"; card.setAttribute("aria-label","Play Crown and Anchor Wheel");
-  card.innerHTML='<img src="'+LOGO+'" alt="Crown &amp; Anchor">';
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Crown &amp; Anchor">';
   var prev=document.getElementById("ld-card")||document.getElementById("sc-card");
   menu.insertBefore(card, prev ? prev.nextSibling : menu.firstChild);
 
@@ -5723,7 +5723,7 @@ window.__cardKey = function(r,s){
       '<div class="slotshow"><small>WINNING SLOT</small><div id="ca-slot-i"></div></div>' +
       '<div class="msg" id="ca-msg">Place your bet on one or more symbols.</div></div>' +
     '<div class="betcol">' +
-      '<img class="logo" src="'+LOGO+'" alt="Crown &amp; Anchor - place your bet">' +
+      '<img class="logo" src="images/'+LOGO+'" alt="Crown &amp; Anchor - place your bet">' +
       '<div class="stats"><div class="box"><small>BALANCE</small><b id="ca-bal">0.00</b></div><div class="box"><small>TOTAL BET</small><b id="ca-tb">0.00</b></div><div class="box"><small>LAST WIN</small><b id="ca-win">0.00</b></div></div>' +
       '<div class="tiles" id="ca-tiles"></div>' +
       '<div class="ctl"><div class="chips" id="ca-chips"></div><button class="sm" id="ca-undo">Undo</button><button class="sm" id="ca-clear">Clear</button><button class="sm" id="ca-rebet">Rebet</button></div>' +
@@ -5790,7 +5790,7 @@ window.__cardKey = function(r,s){
     var t=$("ca-tiles");
     ORDER.forEach(function(n){
       var b=document.createElement("button"); b.type="button"; b.className="tile"; b.setAttribute("aria-label","Bet on "+NAME[n]);
-      b.innerHTML='<img src="'+TILE[n]+'" alt="'+NAME[n]+'"><span class="py">PAYS 1·2·3 TO 1</span><span class="bt"></span>';
+      b.innerHTML='<img src="images/'+TILE[n]+'" alt="'+NAME[n]+'"><span class="py">PAYS 1·2·3 TO 1</span><span class="bt"></span>';
       b.onclick=function(){ place(n); }; t.appendChild(b); tileEls[n]=b;
     });
     var c=$("ca-chips"); [50,100,500,1000].forEach(function(v){
@@ -5809,7 +5809,7 @@ window.__cardKey = function(r,s){
     $("ca-rebet").disabled=spinning||!lastBets||totalBet()>0;
     $("ca-reset").style.display=(!spinning&&bal<50&&totalBet()===0)?"block":"none";
   }
-  function renderHist(){ $("ca-hist").innerHTML=hist.map(function(h){ return '<span class="hs3">'+h.map(function(s){ return '<img src="'+TILE[s]+'" alt="'+NAME[s]+'">'; }).join("")+'</span>'; }).join(""); }
+  function renderHist(){ $("ca-hist").innerHTML=hist.map(function(h){ return '<span class="hs3">'+h.map(function(s){ return '<img src="images/'+TILE[s]+'" alt="'+NAME[s]+'">'; }).join("")+'</span>'; }).join(""); }
   function place(n){
     if(spinning) return;
     if(bal<chip){ say("Not enough points for that chip."); return; }
@@ -5850,7 +5850,7 @@ window.__cardKey = function(r,s){
       else py.textContent="LOST";
     });
     bal+=ret; lastWin=ret;
-    $("ca-slot-i").innerHTML=slot.map(function(s){ return '<img src="'+TILE[s]+'" alt="'+NAME[s]+'">'; }).join("");
+    $("ca-slot-i").innerHTML=slot.map(function(s){ return '<img src="images/'+TILE[s]+'" alt="'+NAME[s]+'">'; }).join("");
     hist.unshift(slot); if(hist.length>12) hist.pop(); renderHist();
     var names=slot.map(function(s){ return NAME[s]; }).join(" · ");
     if(ret>0) say("Winning slot: "+names+" — you collect "+fmt(ret)+" (net "+(ret-staked>=0?"+":"")+fmt(ret-staked)+")",true);
@@ -5917,9 +5917,9 @@ window.__cardKey = function(r,s){
   document.head.appendChild(st);
   var menu=document.getElementById("selection-screen"),main=document.querySelector("main.content");
   var card=document.createElement("button");card.className="game-card";card.id="kn-card";card.type="button";card.setAttribute("aria-label","Play Keno");
-  card.innerHTML='<img src="'+LOGO+'" alt="Keno">';menu.appendChild(card);
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Keno">';menu.appendChild(card);
   var sec=document.createElement("section");sec.id="kn-screen";sec.setAttribute("aria-label","Keno");
-  sec.innerHTML='<img class="kn-logo" src="'+LOGO+'" alt="Keno">'
+  sec.innerHTML='<img class="kn-logo" src="images/'+LOGO+'" alt="Keno">'
    +'<div class="kn-row"><div class="box"><small>BALANCE</small><b id="kn-bal"></b></div><div class="box"><small>BET (0.1 – 100)</small><input id="kn-bet" type="number" min="0.1" max="100" step="0.1" aria-label="Bet in points"></div><div class="box"><small>PICKS</small><b id="kn-cnt"></b></div><div class="box"><small>LAST WIN</small><b id="kn-win">0.00</b></div></div>'
    +'<div class="msg" id="kn-msg">Pick 1 to 10 numbers, then play.</div><div class="grid" id="kn-grid"></div><div class="pay" id="kn-pay"></div>'
    +'<div class="kn-row"><button data-q="min">Min</button><button data-q="half">½</button><button data-q="dbl">2×</button><button data-q="max">Max</button></div>'
@@ -6007,9 +6007,9 @@ window.__cardKey = function(r,s){
   document.head.appendChild(st);
   var menu=document.getElementById("selection-screen"),main=document.querySelector("main.content");
   var card=document.createElement("button");card.className="game-card";card.id="bg-card";card.type="button";card.setAttribute("aria-label","Play Backgammon");
-  card.innerHTML='<img src="'+LOGO+'" alt="Backgammon">';menu.appendChild(card);
+  card.innerHTML='<img src="images/'+LOGO+'" alt="Backgammon">';menu.appendChild(card);
   var sec=document.createElement("section");sec.id="bg-screen";sec.setAttribute("aria-label","Backgammon");
-  sec.innerHTML='<img class="bg-logo" src="'+LOGO+'" alt="Backgammon">'
+  sec.innerHTML='<img class="bg-logo" src="images/'+LOGO+'" alt="Backgammon">'
    +'<div class="row"><div class="box"><small>Balance</small><b id="bg-bal"></b></div><div class="box"><small>Stake</small><b id="bg-stk">0.00</b></div><div class="box"><small>Last result</small><b id="bg-last">0.00</b></div></div>'
    +'<div class="msg" id="bg-msg"></div>'
    +'<div id="bg-bet"><div class="row"><div class="box"><small>Bet (0.1 – 100)</small><input id="bg-in" type="number" min="0.1" max="100" step="0.1" aria-label="Bet in points"></div></div>'
@@ -6275,7 +6275,7 @@ window.__cardKey = function(r,s){
     var f=c.fresh; c.fresh=false;
     if(hidden) return '<div class="card back'+(f?' deal':'')+'"></div>';
     var im=window.__CARDS&&window.__cardKey&&window.__CARDS[window.__cardKey(c.r,c.s)];
-    if(im) return '<div class="card img'+(f?' deal':'')+'"><img alt="'+c.r+c.s+'" src="'+im+'"></div>';
+    if(im) return '<div class="card img'+(f?' deal':'')+'"><img alt="'+c.r+c.s+'" src="images/'+im+'"></div>';
     return '<div class="card'+(c.red?' red':'')+(f?' deal':'')+'"><b>'+c.r+'</b><i>'+c.s+'</i><em>'+c.s+'</em></div>';
   }
   function suited(cs){ return cs.every(function(c){return c.s===cs[0].s;}); }
@@ -6614,12 +6614,12 @@ window.__cardKey = function(r,s){
   function dice3Game(o){
     var P=o.p, bal=10000, chip=100, bets={}, undo=[], lastBets=null, rolling=false, hist=[], timers=[];
     var card=document.createElement("button"); card.className="game-card"; card.id=P+"-card"; card.type="button"; card.setAttribute("aria-label","Play "+o.name);
-    card.innerHTML='<img src="'+o.img+'" alt="'+o.name+'">'; menu.appendChild(card);
+    card.innerHTML='<img src="images/'+o.img+'" alt="'+o.name+'">'; menu.appendChild(card);
     var sec=document.createElement("section"); sec.id=P+"-screen"; sec.className="dg-screen"; sec.setAttribute("aria-label",o.name);
     var ah="";
     o.sections.forEach(function(s){ ah+='<div class="sect">'+s.title+'</div><div class="areas">'; s.items.forEach(function(it){
       ah+='<button class="area '+(it.cls||"")+'" data-a="'+it.k+'"><span class="nm">'+it.nm+'</span>'+(it.sub?'<span class="sub">'+it.sub+'</span>':'')+'<span class="amt"></span></button>'; }); ah+='</div>'; });
-    sec.innerHTML='<div class="top"><img class="logo" src="'+o.img+'" alt="'+o.name+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>ON THE TABLE</small><b id="'+P+'-tbl">0.00</b></div></div></div>'+
+    sec.innerHTML='<div class="top"><img class="logo" src="images/'+o.img+'" alt="'+o.name+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>ON THE TABLE</small><b id="'+P+'-tbl">0.00</b></div></div></div>'+
       '<div class="dice" id="'+P+'-dice"></div><div class="msg" id="'+P+'-msg">Place your bets and roll.</div><div class="hist" id="'+P+'-hist"></div>'+ah+
       '<div class="chips"><button class="chip" data-v="10">0.10</button><button class="chip" data-v="100">1</button><button class="chip" data-v="500">5</button><button class="chip" data-v="1000">10</button><button class="chip" data-v="2500">25</button><button class="chip" data-v="10000">100</button></div>'+
       '<div class="acts"><button id="'+P+'-undo">Undo</button><button id="'+P+'-clear">Clear</button><button id="'+P+'-rebet">Rebet</button></div>'+
@@ -6889,14 +6889,14 @@ window.__cardKey = function(r,s){
   /* ---------- hub ---------- */
   var hub=document.createElement("section"); hub.id="bch-screen"; hub.setAttribute("aria-label","Baccarat games");
   hub.innerHTML='<div class="ttl">BACCARAT</div><div class="tabs">'+
-    '<button class="tab" data-g="bac"><img src="'+BAC_IMG+'" alt=""><span>Baccarat</span></button>'+
-    '<button class="tab" data-g="cdf"><img src="'+CDF_IMG+'" alt=""><span>Chemin de Fer</span></button></div>';
+    '<button class="tab" data-g="bac"><img src="images/'+BAC_IMG+'" alt=""><span>Baccarat</span></button>'+
+    '<button class="tab" data-g="cdf"><img src="images/'+CDF_IMG+'" alt=""><span>Chemin de Fer</span></button></div>';
   main.appendChild(hub);
   function fit(el){ if(window.__slotFit){ window.__slotFit(el); setTimeout(function(){window.__slotFit(el);},60); } }
 
   /* ---------- Chemin de Fer ---------- */
   var sec=document.createElement("section"); sec.id="cf-screen"; sec.setAttribute("aria-label","Chemin de Fer");
-  sec.innerHTML='<div class="top"><img class="logo" src="'+CDF_IMG+'" alt="Chemin de Fer"><div class="stats"><div class="box"><small>BALANCE</small><b id="cf-bal">0.00</b></div><div class="box"><small>YOUR BET</small><b id="cf-bet">0.00</b></div></div></div>'+
+  sec.innerHTML='<div class="top"><img class="logo" src="images/'+CDF_IMG+'" alt="Chemin de Fer"><div class="stats"><div class="box"><small>BALANCE</small><b id="cf-bal">0.00</b></div><div class="box"><small>YOUR BET</small><b id="cf-bet">0.00</b></div></div></div>'+
     '<div class="table"><div class="side"><div class="lbl">YOU <span class="tot" id="cf-ptot"></span></div><div class="hand" id="cf-p"></div></div>'+
     '<div class="side"><div class="lbl">BANKER <span class="tot" id="cf-btot"></span></div><div class="hand" id="cf-b"></div></div></div>'+
     '<div class="msg" id="cf-msg">Place your bet and deal.</div>'+
@@ -6917,7 +6917,7 @@ window.__cardKey = function(r,s){
   function total(h){ var t=0; h.forEach(function(c){t+=val(c);}); return t%10; }
   function cardHTML(c,fresh){
     var im=window.__CARDS&&window.__cardKey&&window.__CARDS[window.__cardKey(c.r,c.s)];
-    if(im) return '<div class="bcard img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="'+im+'"></div>';
+    if(im) return '<div class="bcard img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="images/'+im+'"></div>';
     return '<div class="bcard'+(c.red?' red':'')+(fresh?' deal':'')+'"><b>'+c.r+'</b><em>'+c.s+'</em></div>'; }
   function drawHands(){
     $("cf-p").innerHTML=P.map(function(c,i){return cardHTML(c,i>=shown.p);}).join(""); $("cf-b").innerHTML=B.map(function(c,i){return cardHTML(c,i>=shown.b);}).join("");
@@ -7084,14 +7084,14 @@ window.__cardKey = function(r,s){
   function mkCard(id,name,img,bg,bd){
     var c=document.createElement("button"); c.className="game-card"; c.id=id+"-card"; c.type="button"; c.setAttribute("aria-label","Play "+name);
     c.style.cssText="position:relative;padding:0;overflow:hidden;background:"+bg+";border-color:"+bd;
-    c.innerHTML='<img src="'+img+'" alt="'+name+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;padding:8px">'; menu.appendChild(c); return c; }
+    c.innerHTML='<img src="images/'+img+'" alt="'+name+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;padding:8px">'; menu.appendChild(c); return c; }
   function mkScreen(id,name,html){ var s=document.createElement("section"); s.id=id+"-screen"; s.className="xg"; s.setAttribute("aria-label",name); s.innerHTML=html; mainEl.appendChild(s); return s; }
   function wire(id,card,sec,onOpen,onLeave){
     card.addEventListener("click",function(){ menu.style.display="none"; sec.style.display="flex"; backButton.style.display="flex"; currentView=id; onOpen(); fit(sec); });
     backButton.addEventListener("click",function(e){ if(currentView!==id) return; e.stopImmediatePropagation(); onLeave(); sec.style.display="none"; menu.style.display="flex"; backButton.style.display="none"; currentView="selection"; },true);
     window.addEventListener("resize",function(){ if(sec.style.display==="flex") fit(sec); });
   }
-  function topHTML(P,img,alt,l2){ return '<div class="top"><img class="logo" src="'+img+'" alt="'+alt+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>'+l2+'</small><b id="'+P+'-tbl">0.00</b></div></div></div>'; }
+  function topHTML(P,img,alt,l2){ return '<div class="top"><img class="logo" src="images/'+img+'" alt="'+alt+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>'+l2+'</small><b id="'+P+'-tbl">0.00</b></div></div></div>'; }
   function chipsHTML(P){ return '<div class="chips"><button class="chip" data-v="10">0.10</button><button class="chip" data-v="100">1</button><button class="chip" data-v="500">5</button><button class="chip" data-v="1000">10</button><button class="chip" data-v="2500">25</button><button class="chip" data-v="10000">100</button></div><div class="acts"><button id="'+P+'-undo">Undo</button><button id="'+P+'-clear">Clear</button><button id="'+P+'-rebet">Rebet</button></div>'; }
   function areaHTML(a,nm,sub,cls){ return '<button class="area '+(cls||"")+'" data-a="'+a+'"><span class="nm">'+nm+'</span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'<span class="amt"></span></button>'; }
 
@@ -7136,7 +7136,7 @@ window.__cardKey = function(r,s){
   function cardH(c,fresh,hidden){
     if(!c) return '<div class="xc ph"></div>'; if(hidden) return '<div class="xc back'+(fresh?' deal':'')+'"></div>';
     var k=window.__cardKey&&window.__cardKey(c.r==="A"?"A":c.r,c.s), im=window.__CARDS&&k&&window.__CARDS[k];
-    if(im) return '<div class="xc img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="'+im+'"></div>';
+    if(im) return '<div class="xc img'+(fresh?' deal':'')+'"><img alt="'+c.r+c.s+'" src="images/'+im+'"></div>';
     return '<div class="xc'+(c.red?' red':'')+(fresh?' deal':'')+'"><b>'+c.r+'</b><em>'+c.s+'</em></div>'; }
 
   /* =============================== BIG SIX =============================== */
@@ -8098,7 +8098,7 @@ b.drg{color:#8fd8ff}b.tgr{color:#ffa3a3}
   /* ---------- hubs (tabs) ---------- */
   function Hub(o){
     var hub=document.createElement("section"); hub.id=o.id+"-screen"; hub.className="hubz"; hub.setAttribute("aria-label",o.title+" games");
-    hub.innerHTML='<div class="ttl">'+o.title+'</div><div class="tabs">'+o.tiles.map(function(t,i){ return '<button class="tab" type="button" data-i="'+i+'" style="background:'+t.bg+'"><img src="'+t.img+'" alt=""><span>'+t.label+'</span></button>'; }).join("")+'</div>';
+    hub.innerHTML='<div class="ttl">'+o.title+'</div><div class="tabs">'+o.tiles.map(function(t,i){ return '<button class="tab" type="button" data-i="'+i+'" style="background:'+t.bg+'"><img src="images/'+t.img+'" alt=""><span>'+t.label+'</span></button>'; }).join("")+'</div>';
     main.appendChild(hub);
     var view=o.key+"-hub";
     function show(){ hub.style.display="flex"; backButton.style.display="flex"; currentView=view; fit(hub); }
@@ -8128,7 +8128,7 @@ b.drg{color:#8fd8ff}b.tgr{color:#ffa3a3}
     var sec=document.createElement("section"); sec.id=P+"-screen"; sec.className="xg bz"; sec.setAttribute("aria-label",o.title);
     sec.style.setProperty("--cardbg",theme.cardbg); sec.style.setProperty("--dab",theme.dab);
     sec.innerHTML=
-      '<div class="top"><img class="logo" src="'+o.img+'" alt="'+o.title+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>CARD COST</small><b id="'+P+'-cost">0.00</b></div><div class="box"><small>LAST WIN</small><b id="'+P+'-win">0.00</b></div></div></div>'+
+      '<div class="top"><img class="logo" src="images/'+o.img+'" alt="'+o.title+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>CARD COST</small><b id="'+P+'-cost">0.00</b></div><div class="box"><small>LAST WIN</small><b id="'+P+'-win">0.00</b></div></div></div>'+
       '<div class="msg" id="'+P+'-msg"></div>'+
       '<div class="bz-setup" id="'+P+'-setup"><div class="bz-panel"><label>BET PER CARD (0.1 – 100)</label><input id="'+P+'-bet" type="number" min="0.1" max="100" step="0.1" value="1.00" inputmode="decimal" aria-label="Bet in points">'+
         '<div class="qk"><button data-q="min">Min</button><button data-q="half">½</button><button data-q="dbl">2×</button><button data-q="max">Max</button></div>'+
@@ -8210,7 +8210,7 @@ b.drg{color:#8fd8ff}b.tgr{color:#ffa3a3}
     var PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
     var sec=document.createElement("section"); sec.id=P+"-screen"; sec.className="xg vz"; sec.setAttribute("aria-label",o.title);
     sec.innerHTML=
-      '<div class="top"><img class="logo" src="'+o.img+'" alt="'+o.title+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>ON THE TABLE</small><b id="'+P+'-tbl">0.00</b></div><div class="vpuck" id="'+P+'-puck">OFF</div></div></div>'+
+      '<div class="top"><img class="logo" src="images/'+o.img+'" alt="'+o.title+'"><div class="stats"><div class="box"><small>BALANCE</small><b id="'+P+'-bal">0.00</b></div><div class="box"><small>ON THE TABLE</small><b id="'+P+'-tbl">0.00</b></div><div class="vpuck" id="'+P+'-puck">OFF</div></div></div>'+
       '<div class="vzdice">'+(o.dice===2?'<div class="vdie" id="'+P+'-d1"></div><div class="vdie" id="'+P+'-d2"></div>':'<div class="vdie big" id="'+P+'-d1"></div>')+'<div class="vzsum" id="'+P+'-sum"></div></div>'+
       (o.trk?'<div class="vtrk" id="'+P+'-trk"></div>':'')+
       '<div class="msg" id="'+P+'-msg">Place your bets and roll.</div><div class="vinfo" id="'+P+'-info"></div><div class="hist" id="'+P+'-hist"></div>'+
